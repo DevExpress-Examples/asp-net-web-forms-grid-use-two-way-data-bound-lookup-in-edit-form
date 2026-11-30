@@ -1,39 +1,47 @@
 <%@ Application Language="VB" %>
 
 <script runat="server">
-    Sub Application_Start(ByVal sender As Object, ByVal e As EventArgs)
-        ' Code that runs on application startup
-        AddHandler DevExpress.Web.ASPxWebControl.CallbackError, AddressOf Callback_Error
-    End Sub
-    Protected Sub Callback_Error(ByVal sender As Object, ByVal e As EventArgs)
-        Dim exception = HttpContext.Current.Server.GetLastError()
 
-        If TypeOf exception Is CallbackException Then
-            DevExpress.Web.ASPxWebControl.SetCallbackErrorMessage(exception.Message)
-        End If
-    End Sub
+    void Application_Start(object sender, EventArgs e)
+    {
+        // Code that runs on application startup
+        DevExpress.Web.ASPxWebControl.CallbackError += Callback_Error;
+    }
+    protected void Callback_Error(object sender, EventArgs e)
+    {
+        var exception = HttpContext.Current.Server.GetLastError();
 
-    Sub Application_End(ByVal sender As Object, ByVal e As EventArgs)
-        '  Code that runs on application shutdown
+        if (exception is CallbackException)
+        {
+            DevExpress.Web.ASPxWebControl.SetCallbackErrorMessage(exception.Message);
+        }
+    }
+    
+    void Application_End(object sender, EventArgs e) 
+    {
+        //  Code that runs on application shutdown
 
-    End Sub
+    }
+        
+    void Application_Error(object sender, EventArgs e) 
+    { 
+        // Code that runs when an unhandled error occurs
 
-    Sub Application_Error(ByVal sender As Object, ByVal e As EventArgs)
-        ' Code that runs when an unhandled error occurs
+    }
 
-    End Sub
+    void Session_Start(object sender, EventArgs e) 
+    {
+        // Code that runs when a new session is started
 
-    Sub Session_Start(ByVal sender As Object, ByVal e As EventArgs)
-        ' Code that runs when a new session is started
+    }
 
-    End Sub
+    void Session_End(object sender, EventArgs e) 
+    {
+        // Code that runs when a session ends. 
+        // Note: The Session_End event is raised only when the sessionstate mode
+        // is set to InProc in the Web.config file. If session mode is set to StateServer 
+        // or SQLServer, the event is not raised.
 
-    Sub Session_End(ByVal sender As Object, ByVal e As EventArgs)
-        ' Code that runs when a session ends. 
-        ' Note: The Session_End event is raised only when the sessionstate mode
-        ' is set to InProc in the Web.config file. If session mode is set to StateServer 
-        ' or SQLServer, the event is not raised.
-
-    End Sub
+    }
        
 </script>
